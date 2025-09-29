@@ -1,0 +1,1535 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../tutorials/">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.20">
+    
+    
+      
+        <title>Documentación - Cuadratura Gaussiana</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.e53b48f4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#documentacion" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cuadratura Gaussiana" class="md-header__button md-logo" aria-label="Cuadratura Gaussiana" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cuadratura Gaussiana
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Documentación
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cuadratura Gaussiana" class="md-nav__button md-logo" aria-label="Cuadratura Gaussiana" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cuadratura Gaussiana
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Método de la Cuadratura Gaussiana
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tutorial de Uso
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Documentación
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Documentación
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature" class="md-nav__link">
+    <span class="md-ellipsis">
+      cuadrature
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature.evaluacionIntGauss" class="md-nav__link">
+    <span class="md-ellipsis">
+      evaluacionIntGauss
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature.funcInt" class="md-nav__link">
+    <span class="md-ellipsis">
+      funcInt
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature.gaussxw" class="md-nav__link">
+    <span class="md-ellipsis">
+      gaussxw
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature.gaussxwab" class="md-nav__link">
+    <span class="md-ellipsis">
+      gaussxwab
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature.intGauss" class="md-nav__link">
+    <span class="md-ellipsis">
+      intGauss
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature" class="md-nav__link">
+    <span class="md-ellipsis">
+      cuadrature
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature.evaluacionIntGauss" class="md-nav__link">
+    <span class="md-ellipsis">
+      evaluacionIntGauss
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature.funcInt" class="md-nav__link">
+    <span class="md-ellipsis">
+      funcInt
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature.gaussxw" class="md-nav__link">
+    <span class="md-ellipsis">
+      gaussxw
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature.gaussxwab" class="md-nav__link">
+    <span class="md-ellipsis">
+      gaussxwab
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuadratureModule.cuadrature.intGauss" class="md-nav__link">
+    <span class="md-ellipsis">
+      intGauss
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="documentacion">Documentación</h1>
+<p>En este apartado se presenta la documentación de las funciones</p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="cuadratureModule.cuadrature"></a>
+    <div class="doc doc-contents first">
+
+        <p>Módulo <code>cuadrature</code> para integración usando cuadratura gaussiana.</p>
+<p>Este módulo permite aproximar integrales definidas utilizando los polinomios de Legendre
+y cuadratura de Gauss.</p>
+<p>Funciones principales:</p>
+<ul>
+<li><code>gaussxw(N)</code> - Calcula puntos y pesos para cuadratura Gaussiana de -1 a 1.</li>
+<li><code>gaussxwab(a, b, x, w)</code> - Escala los puntos y pesos al intervalo [a, b].</li>
+<li><code>funcInt(x)</code> - Función de ejemplo a integrar.</li>
+<li><code>intGauss(...)</code> - Aproxima la integral usando los anteriores.</li>
+<li><code>evaluacionIntGaus(...)</code> - Evalúa convergencia de la integral para diferentes N.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+  <div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cuadratureModule.cuadrature.evaluacionIntGauss" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">evaluacionIntGauss</span><span class="p">(</span><span class="n">intG</span><span class="p">,</span> <span class="n">gaussPuntoPeso</span><span class="p">,</span> <span class="n">gaussEscalaAB</span><span class="p">,</span> <span class="n">puntoA</span><span class="p">,</span> <span class="n">puntoB</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">tolerancia</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Evalúa la integral usando "intGauss" para distintos valores de N y retorna el valor de convergencia.</p>
+<p>El número de puntos de cuadratura crece desde 1 hasta N. Cuando la diferencia entre 
+valores sucesivos de la integral es menor que la tolerancia definida, se considera 
+que la integral ha convergido y se devuelve el valor de la integral.</p>
+<p>Durante la evaluación, se imprime en pantalla el valor de la integral para cada N,
+y se indica cuándo se alcanza la convergencia.</p>
+<p>Si con el número de N dado no se alcanza convergencia, retorna None y se indica en la pantalla.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">evaluacionIntGauss</span><span class="p">(</span><span class="n">intGauss</span><span class="p">,</span> <span class="n">gaussxw</span><span class="p">,</span> <span class="n">gaussxwab</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">funcInt</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">)</span>
+<span class="go">Para N = 1: 134.0544199624634</span>
+<span class="go">Para N = 2: 306.8199344959197</span>
+<span class="go">Para N = 3: 317.264151733829</span>
+<span class="go">Para N = 4: 317.3453903341579</span>
+<span class="go">Para N = 5: 317.34422672196945</span>
+<span class="go">Para N = 6: 317.34424688999616</span>
+<span class="go">Para N = 7: 317.3442466722262</span>
+<span class="go">Se alcanza la convergencia con N = 7, entonces se toma como valor exacto</span>
+<span class="go">np.float64(317.3442466722262)</span>
+</code></pre></div>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">evaluacionIntGauss</span><span class="p">(</span><span class="n">intGauss</span><span class="p">,</span> <span class="n">gaussxw</span><span class="p">,</span> <span class="n">gaussxwab</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">funcInt</span><span class="p">,</span> <span class="mf">1e-20</span><span class="p">)</span>
+<span class="go">Para N = 1: 134.0544199624634</span>
+<span class="go">Para N = 2: 306.8199344959197</span>
+<span class="go">Para N = 3: 317.264151733829</span>
+<span class="go">Para N = 4: 317.3453903341579</span>
+<span class="go">Para N = 5: 317.34422672196945</span>
+<span class="go">Para N = 6: 317.34424688999616</span>
+<span class="go">Para N = 7: 317.3442466722262</span>
+<span class="go">Para N = 8: 317.3442466738354</span>
+<span class="go">Para N = 9: 317.3442466738262</span>
+<span class="go">Para N = 10: 317.3442466738264</span>
+<span class="go">Con los N dados no se alcanza la convergencia</span>
+</code></pre></div>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>intG</code>
+            </td>
+            <td>
+                  <code><span title="function">function</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>función que calcula la integral. 
+             Aquí se debe pasar "intGauss" definida anteriormente.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>gaussPuntoPeso</code>
+            </td>
+            <td>
+                  <code><span title="function">function</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>función para obtener puntos y pesos.
+                       Aquí se debe pasar "gausswx" definida anteriormente.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>gaussEscalaAB</code>
+            </td>
+            <td>
+                  <code><span title="function">function</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>función para escalar puntos y pesos al intervalo [a, b].
+                      Aquí se debe pasar "gausswxab" definida anteriormente.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>puntoA</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>límite inferior de la integral.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>puntoB</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>límite superior de la integral.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>N</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>número de subdivisiones (puntos de colocación).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>func</code>
+            </td>
+            <td>
+                  <code><span title="function">function</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>función a integrar.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tolerancia</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>error máximo aceptable para considerar la integral como convergente.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>float) or (None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Valor aproximado de la integral cuando se alcanza la convergencia.
+           Devuelve None si no se alcanza convergencia con los N dados.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="quote">
+              <summary>Source code in <code>cuadratureModule/cuadrature.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">evaluacionIntGauss</span><span class="p">(</span><span class="n">intG</span><span class="p">,</span> <span class="n">gaussPuntoPeso</span><span class="p">,</span> <span class="n">gaussEscalaAB</span><span class="p">,</span> <span class="n">puntoA</span><span class="p">,</span> <span class="n">puntoB</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">tolerancia</span><span class="p">):</span> 
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Evalúa la integral usando &quot;intGauss&quot; para distintos valores de N y retorna el valor de convergencia.</span>
+
+<span class="sd">    El número de puntos de cuadratura crece desde 1 hasta N. Cuando la diferencia entre </span>
+<span class="sd">    valores sucesivos de la integral es menor que la tolerancia definida, se considera </span>
+<span class="sd">    que la integral ha convergido y se devuelve el valor de la integral.</span>
+
+<span class="sd">    Durante la evaluación, se imprime en pantalla el valor de la integral para cada N,</span>
+<span class="sd">    y se indica cuándo se alcanza la convergencia.</span>
+
+<span class="sd">    Si con el número de N dado no se alcanza convergencia, retorna None y se indica en la pantalla.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; evaluacionIntGauss(intGauss, gaussxw, gaussxwab, 1, 3, 10, funcInt, 1e-6)</span>
+<span class="sd">        Para N = 1: 134.0544199624634</span>
+<span class="sd">        Para N = 2: 306.8199344959197</span>
+<span class="sd">        Para N = 3: 317.264151733829</span>
+<span class="sd">        Para N = 4: 317.3453903341579</span>
+<span class="sd">        Para N = 5: 317.34422672196945</span>
+<span class="sd">        Para N = 6: 317.34424688999616</span>
+<span class="sd">        Para N = 7: 317.3442466722262</span>
+<span class="sd">        Se alcanza la convergencia con N = 7, entonces se toma como valor exacto</span>
+<span class="sd">        np.float64(317.3442466722262)</span>
+
+<span class="sd">        &gt;&gt;&gt; evaluacionIntGauss(intGauss, gaussxw, gaussxwab, 1, 3, 10, funcInt, 1e-20)</span>
+<span class="sd">        Para N = 1: 134.0544199624634</span>
+<span class="sd">        Para N = 2: 306.8199344959197</span>
+<span class="sd">        Para N = 3: 317.264151733829</span>
+<span class="sd">        Para N = 4: 317.3453903341579</span>
+<span class="sd">        Para N = 5: 317.34422672196945</span>
+<span class="sd">        Para N = 6: 317.34424688999616</span>
+<span class="sd">        Para N = 7: 317.3442466722262</span>
+<span class="sd">        Para N = 8: 317.3442466738354</span>
+<span class="sd">        Para N = 9: 317.3442466738262</span>
+<span class="sd">        Para N = 10: 317.3442466738264</span>
+<span class="sd">        Con los N dados no se alcanza la convergencia</span>
+
+
+<span class="sd">    Args:</span>
+<span class="sd">        intG (function): función que calcula la integral. </span>
+<span class="sd">                         Aquí se debe pasar &quot;intGauss&quot; definida anteriormente.</span>
+<span class="sd">        gaussPuntoPeso (function): función para obtener puntos y pesos.</span>
+<span class="sd">                                   Aquí se debe pasar &quot;gausswx&quot; definida anteriormente.</span>
+<span class="sd">        gaussEscalaAB (function): función para escalar puntos y pesos al intervalo [a, b].</span>
+<span class="sd">                                  Aquí se debe pasar &quot;gausswxab&quot; definida anteriormente.</span>
+<span class="sd">        puntoA (int): límite inferior de la integral.</span>
+<span class="sd">        puntoB (int): límite superior de la integral.</span>
+<span class="sd">        N (int): número de subdivisiones (puntos de colocación).</span>
+<span class="sd">        func (function): función a integrar.</span>
+<span class="sd">        tolerancia (float): error máximo aceptable para considerar la integral como convergente.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        (float) or (None): Valor aproximado de la integral cuando se alcanza la convergencia.</span>
+<span class="sd">                       Devuelve None si no se alcanza convergencia con los N dados.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">Iant</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="n">intG</span><span class="p">(</span><span class="n">gaussPuntoPeso</span><span class="p">,</span> <span class="n">gaussEscalaAB</span><span class="p">,</span> <span class="n">puntoA</span><span class="p">,</span> <span class="n">puntoB</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Para N = </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">,</span> <span class="n">I</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">Iant</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ErrorRel</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">((</span><span class="n">I</span><span class="o">-</span><span class="n">Iant</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">ErrorRel</span><span class="o">&lt;</span> <span class="n">tolerancia</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Se alcanza la convergencia con N = </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">, entonces se toma como valor exacto&quot;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">I</span>
+
+        <span class="n">Iant</span> <span class="o">=</span> <span class="n">I</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Con los N dados no se alcanza la convergencia&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cuadratureModule.cuadrature.funcInt" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">funcInt</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>función que se desea integrar: x^6 - x^2sin(x).</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">funcInt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">np.float64(67.0272099812317)</span>
+</code></pre></div>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>x</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>variable independiente de la función.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>la función evaluada en x.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="quote">
+              <summary>Source code in <code>cuadratureModule/cuadrature.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">funcInt</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;función que se desea integrar: x^6 - x^2sin(x).</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; funcInt(2)</span>
+<span class="sd">        np.float64(67.0272099812317)</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x (float): variable independiente de la función.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        (float): la función evaluada en x.</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">return</span> <span class="n">x</span><span class="o">**</span><span class="mi">6</span><span class="o">-</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cuadratureModule.cuadrature.gaussxw" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">gaussxw</span><span class="p">(</span><span class="n">N</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Calcula los puntos de colocación y los pesos para utilizar la cuadratura gaussiana con los polinomios de 
+Legente solamente en el intervalo [-1 a 1] para N subdivisiones.    </p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">gaussxw</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">(array([-0.57735027,  0.57735027]), array([1., 1.]))</span>
+</code></pre></div>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>N</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Número de subdivisiones.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(tuple) [numpy.ndarray, numpy.ndarray]: retorna una tupla (x.w) en donde:</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <pre><code>x (numpy.ndarray): puntos de colocación.
+w (numpy.ndarray): pesos.
+</code></pre>
+
+
+            <details class="quote">
+              <summary>Source code in <code>cuadratureModule/cuadrature.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">gaussxw</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calcula los puntos de colocación y los pesos para utilizar la cuadratura gaussiana con los polinomios de </span>
+<span class="sd">    Legente solamente en el intervalo [-1 a 1] para N subdivisiones.    </span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; gaussxw(2)</span>
+<span class="sd">        (array([-0.57735027,  0.57735027]), array([1., 1.]))</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        N (int): Número de subdivisiones.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">          (tuple) [numpy.ndarray, numpy.ndarray]: retorna una tupla (x.w) en donde:</span>
+<span class="sd">        x (numpy.ndarray): puntos de colocación.</span>
+<span class="sd">        w (numpy.ndarray): pesos.</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polynomial</span><span class="o">.</span><span class="n">legendre</span><span class="o">.</span><span class="n">leggauss</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">w</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cuadratureModule.cuadrature.gaussxwab" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">gaussxwab</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Escala los puntos y pesos de la cuadratura gaussiana de [-1,1] a [a,b].</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">gaussxwab</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span> <span class="n">gaussxw</span><span class="p">(</span><span class="mi">2</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">gaussxw</span><span class="p">(</span><span class="mi">2</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">(array([1.42264973, 2.57735027]), array([1., 1.]))</span>
+</code></pre></div>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>a</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>límite inferior de la integral.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>b</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>límite superior de la integral.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>x</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>puntos de colocación sin escalar.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>w</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>pesos sin escalar.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(tuple) [numpy.ndarray, numpy.ndarray]: retorna una tupla (x.w) en donde:</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <pre><code>    x (numpy.ndarray): puntos de colocación escalados.
+    w (numpy.ndarray): pesos escalados.
+</code></pre>
+
+
+            <details class="quote">
+              <summary>Source code in <code>cuadratureModule/cuadrature.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">gaussxwab</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">w</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Escala los puntos y pesos de la cuadratura gaussiana de [-1,1] a [a,b].</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; gaussxwab(1,3, gaussxw(2)[0], gaussxw(2)[1])</span>
+<span class="sd">        (array([1.42264973, 2.57735027]), array([1., 1.]))</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        a (int): límite inferior de la integral.</span>
+<span class="sd">        b (int): límite superior de la integral.</span>
+<span class="sd">        x (numpy.ndarray): puntos de colocación sin escalar.</span>
+<span class="sd">        w (numpy.ndarray): pesos sin escalar.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">              (tuple) [numpy.ndarray, numpy.ndarray]: retorna una tupla (x.w) en donde:</span>
+<span class="sd">            x (numpy.ndarray): puntos de colocación escalados.</span>
+<span class="sd">            w (numpy.ndarray): pesos escalados.</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">a</span><span class="p">),</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">w</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cuadratureModule.cuadrature.intGauss" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">intGauss</span><span class="p">(</span><span class="n">gaussPuntoPeso</span><span class="p">,</span> <span class="n">gaussEscalaAB</span><span class="p">,</span> <span class="n">puntoA</span><span class="p">,</span> <span class="n">puntoB</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Implementación del método de Gauss para aproximar integrales definidas.</p>
+<p>Esta función utiliza las funciones previamente definidas <code>gaussxw</code> y <code>gaussxwab</code>
+para calcular los puntos de colocación y pesos, y luego aproximar la integral 
+en el intervalo [puntoA, puntoB].</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">intGauss</span><span class="p">(</span><span class="n">gaussxw</span><span class="p">,</span> <span class="n">gaussxwab</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">funcInt</span><span class="p">)</span>
+<span class="go">np.float64(317.3442466738264)</span>
+</code></pre></div>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>gaussPuntoPeso</code>
+            </td>
+            <td>
+                  <code><span title="function">function</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>función que devuelve los puntos de colocación y los pesos.
+                   Aquí se debe pasar "gaussxw" definida anteriormente.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>gaussEscalaAB</code>
+            </td>
+            <td>
+                  <code><span title="function">function</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>función que escala los puntos y pesos al intervalo [puntoA,puntoB].
+                  Aquí se debe pasar "gaussxab" definida anteriormente.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>puntoA</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>límite inferior de la integral.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>puntoB</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>límite superior de la integral.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>N</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>número de subdivisiones (puntos de colocación).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>func</code>
+            </td>
+            <td>
+                  <code><span title="function">function</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>función que se desea integrar.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>valor aproximado del valor de la integral de la función deseada  en el intervalo [a, b].</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="quote">
+              <summary>Source code in <code>cuadratureModule/cuadrature.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">intGauss</span><span class="p">(</span><span class="n">gaussPuntoPeso</span><span class="p">,</span> <span class="n">gaussEscalaAB</span><span class="p">,</span> <span class="n">puntoA</span><span class="p">,</span> <span class="n">puntoB</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">func</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Implementación del método de Gauss para aproximar integrales definidas.</span>
+
+<span class="sd">    Esta función utiliza las funciones previamente definidas `gaussxw` y `gaussxwab`</span>
+<span class="sd">    para calcular los puntos de colocación y pesos, y luego aproximar la integral </span>
+<span class="sd">    en el intervalo [puntoA, puntoB].</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; intGauss(gaussxw, gaussxwab, 1, 3, 10, funcInt)</span>
+<span class="sd">        np.float64(317.3442466738264)</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        gaussPuntoPeso (function): función que devuelve los puntos de colocación y los pesos.</span>
+<span class="sd">                               Aquí se debe pasar &quot;gaussxw&quot; definida anteriormente.</span>
+<span class="sd">        gaussEscalaAB (function): función que escala los puntos y pesos al intervalo [puntoA,puntoB].</span>
+<span class="sd">                              Aquí se debe pasar &quot;gaussxab&quot; definida anteriormente.</span>
+<span class="sd">        puntoA (int): límite inferior de la integral.</span>
+<span class="sd">        puntoB (int): límite superior de la integral.</span>
+<span class="sd">        N (int): número de subdivisiones (puntos de colocación).</span>
+<span class="sd">        func (function): función que se desea integrar.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        (float): valor aproximado del valor de la integral de la función deseada  en el intervalo [a, b].</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+
+
+    <span class="n">puntosColocN</span><span class="o">=</span><span class="n">gaussPuntoPeso</span><span class="p">(</span><span class="n">N</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">pesosN</span><span class="o">=</span><span class="n">gaussPuntoPeso</span><span class="p">(</span><span class="n">N</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">puntosPesosEscalN</span><span class="o">=</span><span class="n">gaussEscalaAB</span><span class="p">(</span><span class="n">puntoA</span><span class="p">,</span> <span class="n">puntoB</span><span class="p">,</span> <span class="n">puntosColocN</span><span class="p">,</span> <span class="n">pesosN</span><span class="p">)</span>
+    <span class="n">imagenesEscalN</span><span class="o">=</span><span class="n">func</span><span class="p">(</span><span class="n">puntosPesosEscalN</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">imagenesEscalN</span><span class="o">*</span><span class="n">puntosPesosEscalN</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
